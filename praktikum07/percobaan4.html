@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percobaan 4 - Membaca Input Pengguna</title>
+</head>
+<body>
+    <h2>Form Sapaan Mahasiswa</h2>
+    <input id="nama" type="text" placeholder="Ketik nama Anda...">
+    <p id="pesan">Silakan isi nama terlebih dahulu.</p>
+
+    <script>
+        const inputNama = document.querySelector("#nama");
+        const pesan = document.querySelector("#pesan");
+
+        function tampilkanPesan() {
+            const nama = inputNama.value.trim();
+            pesan.textContent = nama === ""
+                ? "Silakan isi nama terlebih dahulu."
+                : "Halo, selamat datang " + nama + " di Praktikum Pemrograman Web!";
+        }
+
+        inputNama.addEventListener("input", tampilkanPesan);
+    </script>
+</body>
+</html>

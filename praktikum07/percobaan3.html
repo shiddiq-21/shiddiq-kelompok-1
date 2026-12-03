@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percobaan 3 - Manipulasi DOM dan Event</title>
+</head>
+<body>
+    <h2 id="judul">Selamat Datang di Praktikum Modul 7</h2>
+    <button id="btnUbah">Ubah Tampilan</button>
+
+    <script>
+        function ubahTampilan() {
+            const judul = document.getElementById("judul");
+            judul.textContent = "Belajar Manipulasi DOM JavaScript Berhasil!";
+            judul.style.color = "blue";
+        }
+
+        document.getElementById("btnUbah").addEventListener("click", ubahTampilan);
+    </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Penilaian Mahasiswa - Praktikum Mandiri 7</title>
+</head>
+<body>
+    <h2>Form Penilaian Mahasiswa</h2>
+
+    <label for="nama">Nama Mahasiswa:</label><br>
+    <input type="text" id="nama" placeholder="Masukkan nama mahasiswa"><br><br>
+
+    <label for="nilai">Nilai Mahasiswa:</label><br>
+    <input type="number" id="nilai" placeholder="Masukkan nilai (0-100)"><br><br>
+
+    <button id="proses">Proses Nilai</button>
+
+    <h3>Hasil Penilaian:</h3>
+    <ul id="hasil"></ul>
+
+    <script>
+        function cekKelulusan(nilai) {
+            if (nilai >= 60) {
+                return "Lulus";
+            } else {
+                return "Tidak Lulus";
+            }
+        }
+
+        const inputNama = document.getElementById("nama");
+        const inputNilai = document.getElementById("nilai");
+        const tombolProses = document.getElementById("proses");
+        const daftarHasil = document.getElementById("hasil");
+
+        tombolProses.addEventListener("click", function () {
+            const nama = inputNama.value.trim();
+            const nilaiStr = inputNilai.value.trim();
+
+            if (nama === "" || nilaiStr === "") {
+                alert("Nama dan nilai mahasiswa wajib diisi!");
+                return;
+            }
+
+            const nilai = Number(nilaiStr);
+            if (nilai < 0 || nilai > 100) {
+                alert("Nilai harus berada dalam rentang 0 sampai 100!");
+                return;
+            }
+
+            const status = cekKelulusan(nilai);
+            const item = document.createElement("li");
+            item.textContent = nama + " \u2014 " + nilai + " \u2014 " + status;
+            daftarHasil.appendChild(item);
+
+            inputNama.value = "";
+            inputNilai.value = "";
+        });
+    </script>
+</body>
+</html>
